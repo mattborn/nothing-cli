@@ -1,12 +1,31 @@
-file,action
-.gitignore,lock
-.prettierrc,lock
-build.js,lock
-CNAME,skip
-favicon.svg,skip
-README.md,skip
-src/global.css,merge
-src/global.js,merge
-src/layout.html,merge
-src/minterface.css,lock
-src/page.html,merge
+file,action,notes
+.github/workflows/deploy.yml,lock,Same for all projects
+.gitignore,lock,Same for all projects
+.prettierrc,lock,Same for all projects
+build.js,lock,Same for all projects
+CNAME,skip,Always use incoming (--theirs)
+dev.js,lock,Same for all projects
+favicon.svg,skip,Always use incoming (--theirs)
+package.json,merge,Update name field to project name only
+README.md,skip,Always use incoming (--theirs)
+src/app/app.css,merge,Apply incoming changes
+src/app/app.html,merge,Apply incoming changes
+src/app/app.js,merge,Apply incoming changes
+src/app/layout.html,merge,Apply incoming changes
+src/colophon/colophon.css,merge,Apply incoming changes
+src/colophon/colophon.html,merge,Apply incoming changes
+src/doc.css,merge,Apply incoming changes
+src/doc.js,merge,Apply incoming changes
+src/global.css,merge,Apply incoming changes; move all non-app styles to doc.css
+src/global.js,merge,Apply incoming changes; move all non-app scripts to doc.js
+src/home.css,merge,Apply incoming changes
+src/home.html,merge,Apply incoming changes
+src/layout.html,merge,Apply incoming changes
+src/luxury/luxury.css,lock,Same for all projects
+src/luxury/luxury.html,lock,Same for all projects
+src/luxury/luxury.js,lock,Same for all projects
+src/minterface.css,lock,Same for all projects
+src/index.css,move:src/home.css,Obsolete path; companion to page.html
+src/index.js,move:src/home.js,Obsolete path; companion to page.html
+src/page.html,move:src/home.html,Obsolete path
+src/pages.json,skip,Always use incoming (--theirs)

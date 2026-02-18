@@ -33,16 +33,7 @@ const init = async () => {
   pkg.name = name
   fs.writeFileSync(path.join(dest, 'package.json'), JSON.stringify(pkg, null, 2) + '\n')
 
-  if (domain) {
-    fs.writeFileSync(path.join(dest, 'CNAME'), domain + '\n')
-    const build = fs.readFileSync(path.join(dest, 'build.js'), 'utf8')
-    const lines = build.split('\n')
-    const filtered = lines.filter((l, i) =>
-      !(i >= 4 && i <= 10 && (l.includes('getRepoName') || l.includes('basePath')))
-    )
-    filtered.splice(4, 0, 'const basePath = \'/\'')
-    fs.writeFileSync(path.join(dest, 'build.js'), filtered.join('\n'))
-  }
+  if (domain) fs.writeFileSync(path.join(dest, 'CNAME'), `${domain}\n`)
 
   execSync('git add .', { cwd: dest })
   execSync(`git commit -m "Initial commit" -m "Initialized with nothing-cli"`, { cwd: dest })

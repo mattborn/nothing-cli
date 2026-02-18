@@ -75,6 +75,13 @@ const refactor = () => {
       }
     } else if (action === 'lock') {
       console.log(`🔒 ${file}`)
+    } else if (action?.startsWith('move:')) {
+      const dest = path.join(newRepo, action.split(':')[1])
+      if (fs.existsSync(baseFile)) {
+        fs.writeFileSync(dest, fs.readFileSync(baseFile))
+        fs.rmSync(baseFile, { force: true })
+        console.log(`📦 ${file} → ${action.split(':')[1]}`)
+      }
     }
   })
 
